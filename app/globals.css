@@ -26,6 +26,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-corpta: "Corpta", sans-serif; 
 
   --ease-rx: var(--rx-ease);
   --spacing-gutter: var(--rx-gutter);
@@ -37,9 +38,9 @@
 }
 
 @utility text-hero {
-  font-size: clamp(3.4rem, 9.6vw, 9.375rem);
-  line-height: 0.86;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.35rem, 5.4vw, 5.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
 }
 
 @utility text-section {
@@ -96,6 +97,14 @@
   html[data-loading='true'] {
     overflow: hidden;
   }
+}
+
+@font-face {
+  font-family: Corpta;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/assets/fonts/Corpta.otf") format("opentype");
 }
 
 /* Lenis */

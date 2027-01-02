@@ -31,7 +31,7 @@ export function Footer() {
   )
 
   return (
-    <footer ref={rootRef} className="relative z-10 overflow-hidden bg-ink tech-grid">
+    <footer ref={rootRef} className="relative z-10 overflow-hidden border-t border-line bg-[#111827] tech-grid">
       <span aria-hidden="true" data-footer-line className="absolute inset-x-0 top-0 h-px origin-left bg-primary" />
 
       <div className="flex flex-col gap-16 px-gutter pb-8 pt-20 md:pt-28">

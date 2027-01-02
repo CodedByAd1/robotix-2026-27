@@ -38,7 +38,7 @@ export function Team() {
       ref={sectionRef}
       id="team"
       aria-labelledby="team-heading"
-      className="relative z-20 border-t border-line bg-background py-24 md:py-32 lg:py-40"
+      className="relative z-20 border-t border-line bg-[#111827] py-24 md:py-32 lg:py-40"
     >
       <div className="mx-auto flex w-full flex-col gap-16 px-gutter lg:gap-20">
         <div className="flex flex-col justify-between gap-8 border-b border-line pb-8 lg:flex-row lg:items-end">

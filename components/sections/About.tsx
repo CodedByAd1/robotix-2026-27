@@ -1,13 +1,11 @@
 'use client'
 
 import { useId, useRef, useState } from 'react'
-import { ImageReveal } from '@/components/animation/ImageReveal'
-import { MagneticButton } from '@/components/animation/MagneticButton'
 import { TextReveal } from '@/components/animation/TextReveal'
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter'
 import { Button } from '@/components/ui/Button'
 import { SectionLabel } from '@/components/ui/SectionLabel'
-import { ABOUT, SITE } from '@/data/content'
+import { ABOUT, FLAGSHIP_EVENTS, SITE } from '@/data/content'
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
 
 export function About() {
@@ -68,7 +66,7 @@ export function About() {
           onComplete: () => ScrollTrigger.refresh(),
         },
       )
-      gsap.from(drawer.querySelectorAll('[data-pillar]'), {
+      gsap.from(drawer.querySelectorAll('[data-event-item]'), {
         y: 18,
         autoAlpha: 0,
         duration: 0.55,
@@ -92,9 +90,9 @@ export function About() {
       ref={sectionRef}
       id="about"
       aria-labelledby="about-heading"
-      className="relative border-t border-line bg-background py-24 tech-grid md:py-32 lg:py-40"
+      className="relative border-t border-line bg-[#111827] py-24 tech-grid md:py-32 lg:py-40"
     >
-      <div data-clip-next-inner className="mx-auto flex w-full flex-col gap-14 px-gutter lg:gap-20">
+      <div data-clip-next-inner className="mx-auto flex w-full flex-col gap-12 px-gutter lg:gap-16">
         {/* Top bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
           <SectionLabel index="01" label="ABOUT ROBOTiX" />
@@ -103,62 +101,48 @@ export function About() {
           </span>
         </div>
 
-        {/* Split Composition */}
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* LEFT: Editorial headline, description, Know More CTA */}
-          <div className="flex flex-col gap-8 lg:col-span-6">
+        {/* Editorial Split Composition (no images) */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* LEFT: Reduced heading, description, buttons */}
+          <div className="flex flex-col gap-7 lg:col-span-7">
             <TextReveal
               as="h2"
               id="about-heading"
-              className="font-display text-section font-bold uppercase tracking-[-0.035em] text-foreground"
+              className="font-display text-[clamp(1.85rem,3.6vw,3.35rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-foreground"
             >
               {ABOUT.headline}
             </TextReveal>
 
             <span data-about-line aria-hidden="true" className="block h-px w-full origin-left bg-line" />
 
-            <div className="flex flex-col gap-5">
-              <p data-about-fade className="font-display text-sub font-medium text-soft">
+            <div className="flex flex-col gap-4">
+              <p
+                data-about-fade
+                className="font-display text-[clamp(1.15rem,1.7vw,1.5rem)] font-medium leading-snug text-soft"
+              >
                 {ABOUT.description}
               </p>
-              <p data-about-fade className="max-w-xl text-[15px] leading-relaxed text-silver md:text-[17px]">
+              <p data-about-fade className="max-w-xl text-[15px] leading-relaxed text-silver md:text-[16px]">
                 {ABOUT.supporting}
               </p>
             </div>
 
-            {/* Technical indicators */}
-            <div
-              data-about-fade
-              className="grid grid-cols-3 gap-4 border-y border-line py-5"
-            >
-              {ABOUT.disciplines.map((discipline, idx) => (
-                <div key={discipline} className="flex flex-col gap-1">
-                  <span className="text-meta text-primary">
-                    <AnimatedCounter value={idx + 1} pad={2} />
-                  </span>
-                  <span className="text-meta text-[10px] text-soft">{discipline}</span>
-                </div>
-              ))}
-            </div>
-
             <div data-about-cta className="flex flex-wrap items-center gap-4 pt-2">
-              <MagneticButton>
-                <Button
-                  variant="primary"
-                  icon={expanded ? 'close' : 'arrow'}
-                  aria-expanded={expanded}
-                  aria-controls={drawerId}
-                  onClick={toggleExpanded}
-                >
-                  {expanded ? 'CLOSE BRIEF' : 'KNOW MORE'}
-                </Button>
-              </MagneticButton>
-              <Button href="#projects" variant="ghost" icon="arrow">
+              <Button
+                variant="primary"
+                icon={expanded ? 'close' : 'arrow'}
+                aria-expanded={expanded}
+                aria-controls={drawerId}
+                onClick={toggleExpanded}
+              >
+                {expanded ? 'HIDE FLAGSHIP EVENTS' : 'SHOW FLAGSHIP EVENTS'}
+              </Button>
+              <Button href="#projects" variant="secondary" icon="arrow">
                 VIEW PROJECTS
               </Button>
             </div>
 
-            {/* Expandable About subsection (revealed on KNOW MORE click) */}
+            {/* Expandable Flagship Events Panel */}
             <div
               ref={drawerRef}
               id={drawerId}
@@ -166,25 +150,29 @@ export function About() {
               className="overflow-hidden"
               style={{ height: expanded ? 'auto' : 0, opacity: expanded ? 1 : 0 }}
             >
-              <div className="mt-2 border border-line bg-charcoal/70 p-6 md:p-8">
-                <div className="mb-6 flex items-center justify-between border-b border-line pb-4">
-                  <span className="text-meta text-primary">LAB MANIFESTO // CORE PILLARS</span>
-                  <span className="text-meta text-muted-foreground">INNOVATE. CREATE. AUTOMATE.</span>
+              <div className="mt-2 border border-line bg-[#050505] p-6 md:p-8">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+                  <span className="text-meta text-primary">FLAGSHIP EVENTS // ROBOFEST &amp; ANANTYA</span>
+                  <span className="text-meta text-muted-foreground">EST. {ABOUT.founded} · NIT RAIPUR</span>
                 </div>
                 <div className="grid grid-cols-1 gap-6">
-                  {ABOUT.pillars.map((pillar, i) => (
+                  {FLAGSHIP_EVENTS.map((event) => (
                     <div
-                      key={pillar.key}
-                      data-pillar
+                      key={event.id}
+                      data-event-item
                       className="grid grid-cols-1 gap-2 border-b border-line/60 pb-5 last:border-b-0 last:pb-0 sm:grid-cols-12 sm:gap-4"
                     >
-                      <div className="flex items-baseline gap-3 sm:col-span-4">
-                        <span className="text-meta text-primary">0{i + 1}</span>
+                      <div className="flex flex-col gap-1 sm:col-span-5">
+                        <span className="text-meta text-[10px] text-primary">
+                          {event.index} · {event.category.toUpperCase()}
+                        </span>
                         <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
-                          {pillar.key}
+                          {event.title}
                         </h3>
                       </div>
-                      <p className="text-sm leading-relaxed text-silver sm:col-span-8">{pillar.text}</p>
+                      <p className="text-sm leading-relaxed text-silver sm:col-span-7">
+                        {event.summary}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -192,50 +180,49 @@ export function About() {
             </div>
           </div>
 
-          {/* RIGHT: Workshop image reveal + technical schematic overlay */}
-          <div className="relative flex flex-col gap-4 lg:col-span-6">
-            <div className="relative border border-line bg-ink p-3">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="text-meta text-[10px] text-primary">FIG. 01 // LABORATORY FLOOR</span>
-                <span className="text-meta text-[10px] text-muted-foreground">NIT-RR // CHHATTISGARH</span>
-              </div>
+          {/* RIGHT: Mechanical, Electronics, Software wrapped in black blocks */}
+          <div data-about-fade className="flex flex-col gap-4 lg:col-span-5">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <span className="text-meta text-[10px] text-primary">CORE DISCIPLINES</span>
+              <span className="text-meta text-[10px] text-muted-foreground">INNOVATE. CREATE. AUTOMATE.</span>
+            </div>
 
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
-                <ImageReveal
-                  src="/assets/images/about/workshop.png"
-                  alt="ROBOTiX laboratory workbench and prototype assembly"
-                  sizes="(min-width: 1024px) 46vw, 100vw"
-                  className="size-full"
-                  imageClassName="grayscale contrast-125 transition-transform duration-700 ease-rx hover:scale-105"
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+              {ABOUT.disciplines.map((discipline, idx) => (
+                <div
+                  key={discipline}
+                  className="group flex items-center justify-between border border-line bg-[#050505] p-5 transition-colors duration-300 ease-rx hover:border-primary/80"
                 >
-                  {/* Subtle schematic reticle overlay */}
-                  <div
+                  <div className="flex items-center gap-4">
+                    <span className="text-meta text-sm text-primary">
+                      <AnimatedCounter value={idx + 1} pad={2} />
+                    </span>
+                    <span className="font-display text-lg font-bold tracking-[0.06em] text-foreground transition-transform duration-300 ease-rx group-hover:translate-x-1">
+                      {discipline}
+                    </span>
+                  </div>
+                  <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"
+                    className="h-px w-6 bg-line transition-all duration-300 ease-rx group-hover:w-10 group-hover:bg-primary"
                   />
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 400 300"
-                    className="pointer-events-none absolute inset-0 size-full opacity-40"
-                  >
-                    <line x1="20" y1="20" x2="54" y2="20" stroke="#FF5A1F" strokeWidth="1" />
-                    <line x1="20" y1="20" x2="20" y2="54" stroke="#FF5A1F" strokeWidth="1" />
-                    <line x1="380" y1="280" x2="346" y2="280" stroke="#FF5A1F" strokeWidth="1" />
-                    <line x1="380" y1="280" x2="380" y2="246" stroke="#FF5A1F" strokeWidth="1" />
-                    <circle cx="200" cy="150" r="46" fill="none" stroke="#E5E5E5" strokeWidth="0.6" strokeDasharray="3 4" />
-                    <line x1="186" y1="150" x2="214" y2="150" stroke="#FF5A1F" strokeWidth="0.8" />
-                    <line x1="200" y1="136" x2="200" y2="164" stroke="#FF5A1F" strokeWidth="0.8" />
-                  </svg>
-                </ImageReveal>
+                </div>
+              ))}
+            </div>
+            <div className="mt-2 grid grid-cols-1 gap-4 border border-line bg-[#050505] p-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-1">
+                <span className="text-meta text-[10px] text-primary">FOUNDED</span>
+                <span className="font-display text-base font-bold text-foreground">{ABOUT.founded}</span>
               </div>
-
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
-                <span className="text-meta text-[10px] text-silver">
-                  PROTOTYPE FABRICATION &amp; AUTONOMY BENCH
-                </span>
-                <span className="text-meta text-[10px] text-primary">
-                  {SITE.coordinates.latitude} / {SITE.coordinates.longitude}
-                </span>
+              <div className="flex flex-col gap-1">
+                <span className="text-meta text-[10px] text-primary">PROFESSOR-IN-CHARGE</span>
+                <span className="font-display text-base font-bold text-foreground">{ABOUT.facultyInCharge}</span>
+                <a
+                  href={`mailto:${ABOUT.facultyEmail}`}
+                  data-cursor="button"
+                  className="text-meta text-[10px] text-silver transition-colors hover:text-primary"
+                >
+                  {ABOUT.facultyEmail}
+                </a>
               </div>
             </div>
           </div>

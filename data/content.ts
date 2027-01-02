@@ -54,6 +54,15 @@ export interface TeamMember {
   isPlaceholder: boolean
 }
 
+export interface FlagshipEvent {
+  id: string
+  index: string
+  title: string
+  category: string
+  summary: string
+  isPlaceholder: boolean
+}
+
 export const SITE = {
   name: 'ROBOTiX',
   club: 'Robotics Club',
@@ -80,24 +89,28 @@ export const NAV_ITEMS: NavItem[] = [
 ]
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'Instagram', href: null },
-  { label: 'LinkedIn', href: null },
+  { label: 'Instagram', href: 'https://www.instagram.com/robotix_nitrr/' },
+  { label: 'LinkedIn', href: 'https://in.linkedin.com/company/robotix-club-nit-raipur' },
   { label: 'GitHub', href: null },
   { label: 'YouTube', href: null },
 ]
 
 export const CONTACT = {
-  email: null as string | null,
+  email: 'rajdor.it@nitrr.ac.in' as string | null,
   phone: null as string | null,
   location: 'NIT Raipur, Chhattisgarh, India',
+  website: 'https://robotix.nitrr.ac.in/',
 }
 
 export const ABOUT = {
   headline: 'WE TURN CURIOSITY INTO ENGINEERING.',
+  founded: '2015',
+  facultyInCharge: 'Dr. Rajesh Doriya',
+  facultyEmail: 'rajdor.it@nitrr.ac.in',
   description:
-    'ROBOTiX is a community driven by the desire to innovate, experiment and create intelligent systems through robotics and engineering.',
+    'Founded in 2015, ROBOTiX Club is the robotics club of NIT Raipur — driving hands-on workshops, technical builds, and campus robotics competitions.',
   supporting:
-    'It is a place to sketch an idea, take it apart, wire it up and watch it move — and then make it better together.',
+    'From ROS 2, Gazebo simulation, computer vision, and PID control bootcamps to industrial visits like MSME Technology Centre in Durg, members build autonomous systems across mechanical, electronics, and software.',
   disciplines: ['MECHANICAL', 'ELECTRONICS', 'SOFTWARE'],
   pillars: [
     {
@@ -114,6 +127,41 @@ export const ABOUT = {
     },
   ],
 }
+
+export const FLAGSHIP_EVENTS: FlagshipEvent[] = [
+  {
+    id: 'event-01',
+    index: 'E—01',
+    title: 'Robothon',
+    category: 'Simulation Hackathon',
+    summary: 'Simulation hackathons centered on drones, underwater robotics, and autonomous rovers.',
+    isPlaceholder: false,
+  },
+  {
+    id: 'event-02',
+    index: 'E—02',
+    title: 'Vibecoding',
+    category: 'Hardware Programming',
+    summary: 'Embedded systems and hardware logic programming across Arduino, ESP, and Verilog.',
+    isPlaceholder: false,
+  },
+  {
+    id: 'event-03',
+    index: 'E—03',
+    title: 'Robowar',
+    category: '8 kg Combat',
+    summary: '8 kg wireless combat robot battles hosted during NIT Raipur’s annual tech fest.',
+    isPlaceholder: false,
+  },
+  {
+    id: 'event-04',
+    index: 'E—04',
+    title: 'Roboquiz',
+    category: 'Technical Quiz',
+    summary: 'Campus robotics quiz testing engineering fundamentals and applied automation.',
+    isPlaceholder: false,
+  },
+]
 
 const PLACEHOLDER_PROJECT_SUMMARY =
   'Placeholder entry. Replace with the official project name, summary and photographs once confirmed by ROBOTiX.'
