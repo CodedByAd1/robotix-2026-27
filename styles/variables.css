@@ -1,0 +1,21 @@
+:root {
+  /* Primary */
+  --rx-black: #050505;
+  --rx-orange: #ff5a1f;
+  --rx-white: #ffffff;
+
+  /* Supporting */
+  --rx-black-deep: #0c0c0c;
+  --rx-charcoal: #171717;
+  --rx-grey-dark: #292929;
+  --rx-grey-muted: #737373;
+  --rx-grey-medium: #a3a3a3;
+  --rx-white-soft: #e5e5e5;
+  --rx-orange-bright: #ff7838;
+  --rx-orange-deep: #c94312;
+
+  /* Motion & layout */
+  --rx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rx-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --rx-nav-height: 72px;
+}

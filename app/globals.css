@@ -1,26 +1,138 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '../styles/variables.css';
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--rx-black);
+  --color-foreground: var(--rx-white);
+  --color-primary: var(--rx-orange);
+  --color-primary-foreground: var(--rx-black);
+  --color-card: var(--rx-charcoal);
+  --color-card-foreground: var(--rx-white);
+  --color-muted: var(--rx-charcoal);
+  --color-muted-foreground: var(--rx-grey-muted);
+  --color-border: var(--rx-grey-dark);
+  --color-ring: var(--rx-orange);
+
+  --color-ink: var(--rx-black-deep);
+  --color-charcoal: var(--rx-charcoal);
+  --color-line: var(--rx-grey-dark);
+  --color-meta: var(--rx-grey-medium);
+  --color-silver: var(--rx-grey-medium);
+  --color-soft: var(--rx-white-soft);
+  --color-orange-bright: var(--rx-orange-bright);
+  --color-orange-deep: var(--rx-orange-deep);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-corpta: "Corpta", sans-serif; 
+
+  --ease-rx: var(--rx-ease);
+  --spacing-gutter: var(--rx-gutter);
+  --radius: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility px-gutter {
+  padding-inline: var(--rx-gutter);
+}
+
+@utility text-hero {
+  font-size: clamp(2.35rem, 5.4vw, 5.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+@utility text-section {
+  font-size: clamp(2.5rem, 6.2vw, 5.625rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+@utility text-sub {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@utility text-meta {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+}
+
+@utility tech-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--rx-orange);
+    color: var(--rx-black);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rx-orange);
+    outline-offset: 3px;
+  }
+
+  html[data-loading='true'] {
+    overflow: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@font-face {
+  font-family: Corpta;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/assets/fonts/Corpta.otf") format("opentype");
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+} 
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+dialog::backdrop {
+  background: rgb(5 5 5 / 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
